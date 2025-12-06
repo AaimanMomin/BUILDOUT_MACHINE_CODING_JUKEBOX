@@ -14,11 +14,21 @@ public class LoadPlaylistCommand implements ICommand {
     
     @Override
     public void invoke(List<String> tokens) {
-    if (tokens.size() != 2) throw new RuntimeException("LOAD_PLAYLIST expects playlistName");
-    String pname = tokens.get(1);
-    PlayList p = playlistService.getByName(pname);
-    playerService.loadPlaylist(p);
-    System.out.println("Playlist " + pname + " is loaded!");
+        if (tokens.size() != 2)
+        throw new RuntimeException("LOAD_PLAYLIST expects playlistName");
+
+        String playlistName = tokens.get(1);
+        PlayList playlist = playlistService.getByName(playlistName);
+
+        if (playlist == null) {
+            System.out.println("Playlist " + playlistName + " does not exist");
+            return;
+        }
+
+        playerService.loadPlaylist(playlist);
+
+        // EXACT expected output
+        System.out.println("Playlist " + playlistName + " loaded");
     }
     
 }
