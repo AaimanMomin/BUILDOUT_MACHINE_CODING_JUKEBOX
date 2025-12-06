@@ -15,7 +15,7 @@ public class App {
 
     public static void main(String[] args) {
         if (args.length != 1){
-            throw new RuntimeException();
+            throw new RuntimeException("Expecting INPUT_FILE argument");
         }
         List<String> commandLineArgs = new LinkedList<>(Arrays.asList(args));
         run(commandLineArgs);
